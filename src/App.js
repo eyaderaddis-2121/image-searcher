@@ -1,23 +1,41 @@
-import logo from './logo.svg';
+import 'bulma/css/bulma.css';
+import React from 'react';
+import SearchImage from './api';
 import './App.css';
+import SearchBar from './components/SearchBar'; 
+// import chatgptImage from './imgs/chatgpt.png';
+// import deepseekImage from './imgs/deepseek.png';
+// import geminiImage from './imgs/gemini.png';  
 
 function App() {
+  const handleSubmit = (term) => {
+    // console.log("Do search with " , term);
+    
+  }
+  // const age = " "; 
+  // const title="Profile Cards";  
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1 className="title is-1">Image Search App</h1>
+      <SearchBar onSubmit={handleSubmit} />
+      {/* <img src="https://picsum.photos/150/150" />
+      <h1>Hello, {name}!</h1>
+      <input type="number" className="btn btn-primary" placeholder="age" min={10} max={50} style={{
+        backgroundColor: age < 18 ? 'red' : 'green',
+        color: 'white',
+        padding: '30px',
+        border: 'none',
+        fontSize: '30px',
+        borderRadius: '10px'
+      }}  spellCheck /> */}
+      {/* <div className="card">
+        <h1>{title}</h1>
+      </div>
+      <ProfileCard title="Chatgpt" handle="@chatgpt" image={chatgptImage} />
+      <ProfileCard title="Deepseek" handle="@deepseek" image={deepseekImage} />
+      <ProfileCard title= "Gemini " handle ="@gemini" image={geminiImage} /> */}
+      
+      
     </div>
   );
 }
