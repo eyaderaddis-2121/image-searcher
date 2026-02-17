@@ -1,16 +1,22 @@
 import 'bulma/css/bulma.css';
+import { useState } from 'react';
 import React from 'react';
 import SearchImage from './api';
 import './App.css';
 import SearchBar from './components/SearchBar'; 
+import ImageList from './components/ImageList';
 // import chatgptImage from './imgs/chatgpt.png';
 // import deepseekImage from './imgs/deepseek.png';
 // import geminiImage from './imgs/gemini.png';  
 
 function App() {
-  const handleSubmit = (term) => {
-    // console.log("Do search with " , term);
-    
+  const [images, setImages] = useState([]);
+
+  const handleSubmit = async (term) => {
+    const result = await SearchImage(term);
+    console.log(result);
+
+    setImages(result);
   }
   // const age = " "; 
   // const title="Profile Cards";  
@@ -18,6 +24,7 @@ function App() {
     <div className="App">
       <h1 className="title is-1">Image Search App</h1>
       <SearchBar onSubmit={handleSubmit} />
+      <ImageList  images={images} />
       {/* <img src="https://picsum.photos/150/150" />
       <h1>Hello, {name}!</h1>
       <input type="number" className="btn btn-primary" placeholder="age" min={10} max={50} style={{
