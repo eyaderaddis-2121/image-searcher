@@ -5,6 +5,7 @@ import SearchImage from './api';
 import './App.css';
 import SearchBar from './components/SearchBar'; 
 import ImageList from './components/ImageList';
+import './components/style.css';
 // import chatgptImage from './imgs/chatgpt.png';
 // import deepseekImage from './imgs/deepseek.png';
 // import geminiImage from './imgs/gemini.png';  
